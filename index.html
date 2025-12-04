@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Adeesh ♡ Twisha – 8 Months of Us</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #ffe6f2, #ffe9ff, #fff);
+      color: #2b2b2b;
+      display: flex;
+      justify-content: center;
+      scroll-behavior: smooth;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1080px;
+      padding: 20px 16px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      font-size: 18px;
+      opacity: 0.45;
+      animation: floatUp 10s linear infinite;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .heart:nth-child(1) { left: 5%; animation-duration: 9s; font-size: 22px; }
+    .heart:nth-child(2) { left: 20%; animation-duration: 11s; }
+    .heart:nth-child(3) { left: 40%; animation-duration: 13s; font-size: 20px; }
+    .heart:nth-child(4) { left: 60%; animation-duration: 10s; }
+    .heart:nth-child(5) { left: 80%; animation-duration: 12s; font-size: 24px; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh); opacity: 0; }
+      20% { opacity: 0.6; }
+      80% { opacity: 0.6; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    /* Simple fade / slide animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeInUp 0.9s ease-out forwards;
+    }
+    .fade-in.delay-1 { animation-delay: 0.15s; }
+    .fade-in.delay-2 { animation-delay: 0.3s; }
+    .fade-in.delay-3 { animation-delay: 0.45s; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header {
+      text-align: center;
+      padding: 32px 12px 20px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      background: rgba(255, 192, 203, 0.25);
+      border-radius: 999px;
+      padding: 6px 14px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(26px, 6vw, 40px);
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      opacity: 0.78;
+    }
+
+    .date {
+      margin-top: 8px;
+      font-size: 13px;
+      opacity: 0.7;
+    }
+
+    nav {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    nav a {
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 182, 193, 0.7);
+      background: rgba(255,255,255,0.9);
+    }
+
+    /* Music bar */
+    .music-bar {
+      margin-top: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(255, 182, 193, 0.7);
+      font-size: 13px;
+      max-width: 100%;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .music-btn {
+      border: none;
+      outline: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #ffb6c1;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .section { margin-top: 28px; }
+
+    .section-title {
+      font-size: 18px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title span.icon { font-size: 18px; }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 18px;
+      padding: 16px 16px 20px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(255, 192, 203, 0.4);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-card {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+    @media (max-width: 720px) {
+      .hero-card { grid-template-columns: 1fr; }
+    }
+
+    .hero-text p {
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+
+    .hero-highlight {
+      display: inline-block;
+      background: linear-gradient(135deg, #ffd3e1, #ffe7b8);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+
+    .hero-photo {
+      position: relative;
+      aspect-ratio: 3/4;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid #ffb6c1;
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.03);
+    }
+
+    .hero-photo-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255,255,255,0.9);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+      font-size: 13px;
+    }
+
+    .timeline-item {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 14px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 182, 193, 0.5);
+    }
+
+    .timeline-item .month-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      opacity: 0.7;
+      margin-bottom: 4px;
+    }
+
+    .timeline-item .detail {
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    /* Love list */
+    .love-list {
+      list-style: none;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .love-list li::before {
+      content: "❤";
+      margin-right: 8px;
+      font-size: 12px;
+    }
+
+    /* Story slideshow */
+    .slideshow { position: relative; overflow: hidden; border-radius: 18px; }
+    .slides { position: relative; width: 100%; height: 100%; }
+
+    .slide {
+      display: none;
+      align-items: center;
+      gap: 14px;
+      padding: 4px 0;
+    }
+    .slide.active {
+      display: grid;
+      grid-template-columns: 1.1fr 1.2fr;
+    }
+    @media (max-width: 720px) {
+      .slide.active { grid-template-columns: 1fr; }
+    }
+
+    .slide-img {
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      border: 1px solid rgba(255, 182, 193, 0.7);
+    }
+    .slide-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slide-text-title {
+      font-size: 15px;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .slide-text-body {
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .slide-dots {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.1);
+      cursor: pointer;
+    }
+    .dot.active {
+      width: 20px;
+      background: #ff9db3;
+    }
+
+    .slide-nav {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 4px;
+    }
+    .slide-btn {
+      pointer-events: auto;
+      border: none;
+      background: rgba(255,255,255,0.9);
+      border-radius: 999px;
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 15px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .photo-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 8px 8px 10px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+      border: 1px solid rgba(255, 182, 193, 0.6);
+    }
+    .photo-frame {
+      aspect-ratio: 3/4;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px dashed #ffb6c1;
+    }
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-caption {
+      font-size: 12px;
+      margin-top: 6px;
+      text-align: center;
+      opacity: 0.85;
+    }
+
+    /* Promises */
+    .promises {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+    .promise-card {
+      background: rgba(255,255,255,0.96);
+      border-radius: 14px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 182, 193, 0.6);
+    }
+    .promise-card h4 {
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .promise-card p {
+      font-size: 12px;
+      line-height: 1.5;
+      opacity: 0.9;
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      opacity: 0.8;
+    }
+    .signature {
+      margin-top: 6px;
+      font-size: 14px;
+    }
+
+    /* Letter modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 20;
+    }
+    .modal-backdrop.active { display: flex; }
+
+    .modal {
+      max-width: 680px;
+      width: 100%;
+      max-height: 80vh;
+      background: #fffdf8;
+      border-radius: 20px;
+      padding: 18px 18px 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.18);
+      border: 1px solid rgba(255, 204, 170, 0.7);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .modal-scroll {
+      max-height: 60vh;
+      overflow-y: auto;
+      padding-right: 8px;
+      font-size: 14px;
+      line-height: 1.8;
+      white-space: pre-line;
+    }
+
+    .modal h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+    .modal-close {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      border: none;
+      background: transparent;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .btn-soft {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      margin-top: 10px;
+      font-size: 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 182, 193, 0.9);
+      background: #ffe7f0;
+      cursor: pointer;
+    }
+
+    /* Intro overlay for autoplay */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 30;
+      padding: 16px;
+    }
+    .intro-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 20px 20px 18px;
+      max-width: 360px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .intro-title {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+    .intro-text {
+      font-size: 13px;
+      margin-bottom: 12px;
+      opacity: 0.85;
+    }
+    .intro-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 14px;
+      background: #ffb6c1;
+      cursor: pointer;
+    }
+
+    /* Lyrics animated section */
+    .lyrics-box {
+      position: relative;
+      overflow: hidden;
+      height: 170px;
+      background: #fffdfd;
+      border-radius: 12px;
+      border: 1px dashed rgba(255, 182, 193, 0.8);
+      padding: 10px 10px 12px;
+    }
+
+    .lyrics-inner {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding-right: 4px;
+    }
+
+    .lyric-line {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      font-size: 13px;
+      text-align: center;
+      margin-bottom: 6px;
+      line-height: 1.7;
+    }
+
+    .lyric-line.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating names */
+    .floating-names {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 14px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.85);
+      border: 1px solid rgba(255, 182, 193, 0.8);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.07);
+      z-index: 25;
+      animation: floatNames 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatNames {
+      from { transform: translate(-50%, 0); }
+      to   { transform: translate(-50%, -6px); }
+    }
+
+    /* Confetti */
+    .confetti-piece {
+      position: fixed;
+      top: -10px;
+      width: 8px;
+      height: 14px;
+      background: #ffb6c1;
+      opacity: 0.9;
+      border-radius: 2px;
+      animation: confetti-fall 2.4s linear forwards;
+      z-index: 40;
+    }
+    .confetti-piece:nth-child(3n) {
+      background: #ffd54f;
+    }
+    .confetti-piece:nth-child(4n) {
+      background: #b39ddb;
+    }
+
+    @keyframes confetti-fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(340deg); opacity: 0; }
+    }
+
+    /* --- MOBILE TWEAKS --- */
+    @media (max-width: 600px) {
+      .page {
+        padding: 16px 10px 40px;
+      }
+      header {
+        padding: 24px 8px 16px;
+      }
+      nav {
+        gap: 6px;
+        font-size: 12px;
+      }
+      nav a {
+        padding: 5px 10px;
+      }
+      .card {
+        padding: 12px 12px 16px;
+      }
+      .section {
+        margin-top: 22px;
+      }
+      .section-title {
+        font-size: 16px;
+      }
+      .hero-photo {
+        aspect-ratio: 4/5;
+      }
+      .hero-text p,
+      .slide-text-body,
+      .love-list,
+      .lyric-line {
+        font-size: 13px;
+      }
+      .timeline-item .detail {
+        font-size: 12px;
+      }
+      .music-bar {
+        justify-content: center;
+      }
+      footer {
+        font-size: 11px;
+      }
+      .floating-names {
+        font-size: 13px;
+        bottom: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- floating hearts in background -->
+  <div class="heart">❤</div>
+  <div class="heart">♡</div>
+  <div class="heart">❤</div>
+  <div class="heart">♡</div>
+  <div class="heart">❤</div>
+
+  <!-- Floating couple name -->
+  <div class="floating-names">Adeesh ❤️ Twisha</div>
+
+  <!-- Intro overlay to trigger autoplay & confetti -->
+  <div class="intro-overlay" id="introOverlay">
+    <div class="intro-card">
+      <div class="intro-title">Happy 8 Months, Twisha ♡</div>
+      <div class="intro-text">
+        Tap below to enter our little world, start the music and see our memories.
+      </div>
+      <button class="intro-btn" id="enterBtn">Enter our world 🎧</button>
+    </div>
+  </div>
+
+  <audio id="bgMusic" src="song.mp3" loop></audio>
+
+  <div class="page">
+    <header class="fade-in">
+      <div class="tag">8 months of Adeesh & Twisha 💫</div>
+      <h1>Happy 8th Month Anniversary, my love</h1>
+      <p class="subtitle">
+        8 months of your laughter, your hugs, your overthinking, your softness – and somehow, it still feels like the beginning.
+      </p>
+      <p class="date">Since: 6 April • Anniversary: 6 December</p>
+
+      <nav>
+        <a href="#journey">Journey</a>
+        <a href="#story">Our Story</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#lyrics">Lyrics</a>
+        <a href="#letter">Love Letter</a>
+        <a href="#promises">Promises</a>
+      </nav>
+
+      <div class="music-bar fade-in delay-1">
+        <span>🎧 Our background song for this page.</span>
+        <button class="music-btn" id="musicToggle">Play</button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="section fade-in delay-1" id="top">
+      <div class="card hero-card">
+        <div class="hero-text">
+          <p>
+            Twisha, I still can’t believe we’ve already crossed 8 months together. From random talks and silly selfies to
+            tight hugs and train station sunsets – every little moment with you has become a core memory in my heart.
+          </p>
+          <p>
+            This small website is my way of freezing a few of those memories in one place, so that whenever you miss us,
+            you can open this and feel a tiny warm hug from me.
+          </p>
+          <div class="hero-highlight">
+            No matter how many months pass… it’s always going to be you for me. ♡
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img src="photo6.jpg" alt="Adeesh and Twisha" />
+          <div class="hero-photo-badge">My favourite view: you, looking at me like that.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNEY TIMELINE -->
+    <section class="section fade-in delay-2" id="journey">
+      <h2 class="section-title">
+        <span class="icon">🗓</span>
+        Our 8-month journey
+      </h2>
+      <div class="card">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="month-label">Month 1</div>
+            <div class="detail">We said yes to “us” – the beginning of my favourite story.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="month-label">Month 2</div>
+            <div class="detail">Endless calls, messages, and butterflies I couldn’t hide.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="month-label">Month 3</div>
+            <div class="detail">Your smile started feeling like home more than any place ever did.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="month-label">Month 4</div>
+            <div class="detail">We had our little fights, but we chose talking, understanding and fixing.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="month-label">Month 5</div>
+            <div class="detail">More inside jokes, more comfort, more “text me when you reach”.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="month-label">Month 6</div>
+            <div class="detail">Your habits became my favourite things to notice again and again.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="month-label">Month 7</div>
+            <div class="detail">Distance sometimes, overthinking sometimes – but love stayed, always.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="month-label">Month 8</div>
+            <div class="detail">Here we are, still choosing each other, still holding on a little tighter. ♡</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THINGS I LOVE -->
+    <section class="section fade-in delay-3">
+      <h2 class="section-title">
+        <span class="icon">💌</span>
+        Tiny things I’m obsessed with about you
+      </h2>
+      <div class="card">
+        <ul class="love-list">
+          <li>The way your whole face lights up when you smile – especially when it’s because of me.</li>
+          <li>How you look at me like I’m your safe place, even when we’re surrounded by people.</li>
+          <li>Your random “did you eat?”, “reached?” and “text me when you’re home” messages.</li>
+          <li>The way you fit perfectly in my arms, like you were always meant to be there.</li>
+          <li>How you never realise how pretty you are – but I notice it every single second.</li>
+          <li>The fact that no matter how my day goes, hearing your voice makes it softer.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- OUR STORY SLIDESHOW -->
+    <section class="section fade-in" id="story">
+      <h2 class="section-title">
+        <span class="icon">📖</span>
+        Our love story – a tiny slideshow
+      </h2>
+      <div class="card slideshow">
+        <div class="slides">
+          <div class="slide active">
+            <div class="slide-img">
+              <img src="WhatsApp Image 2025-07-30 at 21.11.11_0c0a927e.jpg" alt="Café selfie" />
+            </div>
+            <div>
+              <div class="slide-text-title">The “we look so cute together” moment</div>
+              <div class="slide-text-body">
+                That café selfie where we’re both smiling like idiots – that’s when I realised
+                how natural it feels to just exist next to you. No filters, no posing, just us
+                being genuinely happy.
+              </div>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-img">
+              <img src="photo1.jpg" alt="Close selfie" />
+            </div>
+            <div>
+              <div class="slide-text-title">Your eyes, my favourite place</div>
+              <div class="slide-text-body">
+                That close-up picture where we’re squished together – I still remember how
+                much we laughed right before clicking it. Your eyes hold so much softness,
+                it makes my heart calm every single time.
+              </div>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-img">
+              <img src="photo2.jpg" alt="Hug" />
+            </div>
+            <div>
+              <div class="slide-text-title">The hug that felt like “home”</div>
+              <div class="slide-text-body">
+                That hug… the one where we both closed our eyes and stayed like that for a few seconds.
+                In that moment, nothing else existed. Just your arms around me and the feeling that
+                I never want to lose this.
+              </div>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-img">
+              <img src="photo7.jpg" alt="Campus moment" />
+            </div>
+            <div>
+              <div class="slide-text-title">Little moments, big feelings</div>
+              <div class="slide-text-body">
+                Sitting together, talking about random things, playing with your hair, you looking at me
+                with that soft smile – these are the moments I replay in my head when I miss you.
+              </div>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-img">
+              <img src="photo5.jpg" alt="Train station sunset" />
+            </div>
+            <div>
+              <div class="slide-text-title">The sunset at the station</div>
+              <div class="slide-text-body">
+                That day at the station, with the golden sky behind us, felt like a scene from a movie.
+                But the best part wasn’t the sunset – it was having you there with me, laughing,
+                leaning on me, being my favourite human in the whole world.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-nav">
+          <button class="slide-btn" id="prevSlide">‹</button>
+          <button class="slide-btn" id="nextSlide">›</button>
+        </div>
+
+        <div class="slide-dots">
+          <div class="dot active" data-slide="0"></div>
+          <div class="dot" data-slide="1"></div>
+          <div class="dot" data-slide="2"></div>
+          <div class="dot" data-slide="3"></div>
+          <div class="dot" data-slide="4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section fade-in" id="gallery">
+      <h2 class="section-title">
+        <span class="icon">📸</span>
+        Our little gallery
+      </h2>
+      <div class="card">
+        <p style="font-size: 13px; margin-bottom: 8px;">
+          These are just a few pictures, but my heart remembers a thousand moments behind each one of them.
+        </p>
+        <div class="gallery-grid">
+          <div class="photo-card">
+            <div class="photo-frame">
+              <img src="IMG-20251130-WA0008.jpg" alt="Us together">
+            </div>
+            <div class="photo-caption">The “we look like a drama couple” picture.</div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-frame">
+              <img src="IMG-20251130-WA0009.jpg" alt="Smile">
+            </div>
+            <div class="photo-caption">Your smile here = instant serotonin.</div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-frame">
+              <img src="IMG-20251130-WA0021.jpg" alt="Hugging">
+            </div>
+            <div class="photo-caption">Tight hugs after a long day – my favourite therapy.</div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-frame">
+              <img src="WhatsApp Image 2025-07-30 at 21.11.10_46d0ed93.jpg" alt="Restaurant">
+            </div>
+            <div class="photo-caption">Us + food = unbeatable combo.</div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-frame">
+              <img src="photo7.jpg" alt="Campus">
+            </div>
+            <div class="photo-caption">Just you looking at me = whole movie scene.</div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-frame">
+              <img src="photo5.jpg" alt="Sunset">
+            </div>
+            <div class="photo-caption">That golden sunset I’ll never forget.</div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-frame">
+              <img src="photo2.jpg" alt="Heart hands">
+            </div>
+            <div class="photo-caption">Our hands, our heart, our little world.</div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-frame">
+              <img src="photo6.jpg" alt="Garba night">
+            </div>
+            <div class="photo-caption">You in this outfit? I still haven’t recovered.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LYRICS SECTION WITH ANIMATION -->
+    <section class="section fade-in" id="lyrics">
+      <h2 class="section-title">
+        <span class="icon">🎵</span>
+        English feeling of our song
+      </h2>
+      <div class="card">
+        <p style="font-size: 13px; margin-bottom: 8px;">
+          These aren’t the exact lyrics, but the way the chorus of our song feels to me –
+          in my own words, just for you.
+        </p>
+        <div class="lyrics-box">
+          <div class="lyrics-inner" id="lyricsInner">
+            <div class="lyric-line">No matter how bright the world looks,</div>
+            <div class="lyric-line">my heart still turns back to you.</div>
+            <div class="lyric-line">If life ever makes me choose</div>
+            <div class="lyric-line">between everything… and you,</div>
+            <div class="lyric-line">I will walk towards you</div>
+            <div class="lyric-line">without even thinking twice.</div>
+            <div class="lyric-line">Being by your side is enough for me,</div>
+            <div class="lyric-line">I don’t need anything more.</div>
+            <div class="lyric-line">You are my quiet place,</div>
+            <div class="lyric-line">my favourite shade in the sun,</div>
+            <div class="lyric-line">the person I want to choose</div>
+            <div class="lyric-line">again and again, in every lifetime.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOVE LETTER PREVIEW -->
+    <section class="section fade-in" id="letter">
+      <h2 class="section-title">
+        <span class="icon">🖊</span>
+        A letter from my heart to you
+      </h2>
+      <div class="card">
+        <p style="font-size: 14px; line-height: 1.7; margin-bottom: 6px;">
+          I wrote you a small letter – actually not that small – for our 8 months.
+          Whenever you miss me a little extra, open this and read it slowly, line by line.
+        </p>
+        <button class="btn-soft" id="openLetter">
+          💌 Read the full letter
+        </button>
+      </div>
+    </section>
+
+    <!-- PROMISES -->
+    <section class="section fade-in" id="promises">
+      <h2 class="section-title">
+        <span class="icon">🤍</span>
+        My little promises to you
+      </h2>
+      <div class="card">
+        <div class="promises">
+          <div class="promise-card">
+            <h4>To listen</h4>
+            <p>I promise to listen to you – your rants, your overthinking, your silence – and not judge, just understand.</p>
+          </div>
+          <div class="promise-card">
+            <h4>To stay</h4>
+            <p>Good days, bad days, distance days, crying days – I’m choosing you in all of them, again and again.</p>
+          </div>
+          <div class="promise-card">
+            <h4>To grow</h4>
+            <p>I’ll keep learning how to love you better, communicate better and be someone you feel safe with.</p>
+          </div>
+          <div class="promise-card">
+            <h4>To love softly</h4>
+            <p>No rush, no pressure – just soft, patient, steady love, hand in hand, one day at a time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>Happy 8 Months, Twisha. This is only the beginning of our story. ✨</div>
+      <div class="signature">With all my heart, <strong>Adeesh</strong></div>
+    </footer>
+  </div>
+
+  <!-- Love letter modal -->
+  <div class="modal-backdrop" id="letterModal">
+    <div class="modal">
+      <button class="modal-close" id="closeLetter">&times;</button>
+      <h3>Dear Twisha,</h3>
+      <div class="modal-scroll">
+My Twisha,
+
+8 months… it sounds so small when I say it, but when I close my eyes,
+it feels like a whole lifetime of moments with you.
+
+Thank you for every single version of you that you’ve shared with me:
+the excited one, the sleepy one, the overthinking one, the “I’m fine but
+I’m actually not” one, the dramatic one, the soft one, and the one that
+looks at me like I’m something special.
+
+I know I’m not perfect. I make mistakes, I say the wrong things, I get
+confused, I overthink, I mess up sometimes. But through every up and
+down, there’s one thing that never changes – it’s you. My answer is you,
+my comfort is you, my happy place is you.
+
+When I look at our pictures, I don’t just see two people posing. I see
+memories – the laughter before the photo, the inside jokes, the journeys,
+the “don’t leave yet”, the tight hugs, the silent moments where we just
+exist next to each other and it still feels like everything.
+
+I want you to always remember this:
+
+You are not “just” my girlfriend.
+You are my safe space.
+You are my favourite notification.
+You are the person I want to text first when something happens.
+You are the one I silently pray stays in my life for a very, very long time.
+
+No matter how messy life gets, no matter how busy things become,
+no matter how many kilometres or bad days come in between – I want us
+to keep choosing each other, again and again.
+
+Thank you for loving me in your way.
+Thank you for trusting me with your heart.
+Thank you for staying.
+
+Happy 8th month anniversary, my love.
+This is our little website, our little world, our little proof that
+“we really happened” – and I hope we keep happening for a long, long time.
+
+Always yours,
+Adeesh ♡
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Music toggle + intro autoplay + confetti
+    const music = document.getElementById('bgMusic');
+    const musicToggle = document.getElementById('musicToggle');
+    const introOverlay = document.getElementById('introOverlay');
+    const enterBtn = document.getElementById('enterBtn');
+    const lyricsInner = document.getElementById('lyricsInner');
+    const lyricLines = document.querySelectorAll('.lyric-line');
+    let isPlaying = false;
+    let lyricsStarted = false;
+
+    function startLyricsAnimation() {
+      if (lyricsStarted) return;
+      lyricsStarted = true;
+      let delayPerLine = 4000; // 4 seconds per line
+      lyricLines.forEach((line, index) => {
+        setTimeout(() => {
+          line.classList.add('active');
+          // smooth scroll to keep current line in view
+          const target = line.offsetTop - 40;
+          lyricsInner.parentElement.scrollTo({
+            top: target,
+            behavior: 'smooth'
+          });
+        }, index * delayPerLine);
+      });
+    }
+
+    function playMusic() {
+      music.volume = 0.8;
+      music.play().then(() => {
+        isPlaying = true;
+        musicToggle.textContent = 'Pause';
+        startLyricsAnimation();
+      }).catch(() => {});
+    }
+
+    musicToggle.addEventListener('click', () => {
+      if (!isPlaying) {
+        playMusic();
+      } else {
+        music.pause();
+        isPlaying = false;
+        musicToggle.textContent = 'Play';
+      }
+    });
+
+    function launchConfetti() {
+      const colors = ['#ffb6c1', '#ffd54f', '#b39ddb', '#80deea'];
+      for (let i = 0; i < 80; i++) {
+        const piece = document.createElement('div');
+        piece.classList.add('confetti-piece');
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDelay = (Math.random() * 0.7) + 's';
+        piece.style.transform = 'translateY(0) rotate(' + (Math.random()*360) + 'deg)';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 2600);
+      }
+    }
+
+    enterBtn.addEventListener('click', () => {
+      playMusic();
+      introOverlay.style.display = 'none';
+      launchConfetti();
+    });
+
+    // Slideshow logic
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    const prevBtn = document.getElementById('prevSlide');
+    const nextBtn = document.getElementById('nextSlide');
+    let currentIndex = 0;
+    let slideInterval;
+
+    function showSlide(index) {
+      slides.forEach((s, i) => {
+        s.classList.toggle('active', i === index);
+      });
+      dots.forEach((d, i) => {
+        d.classList.toggle('active', i === index);
+      });
+      currentIndex = index;
+    }
+
+    function nextSlide() {
+      let index = currentIndex + 1;
+      if (index >= slides.length) index = 0;
+      showSlide(index);
+    }
+
+    function prevSlideFn() {
+      let index = currentIndex - 1;
+      if (index < 0) index = slides.length - 1;
+      showSlide(index);
+    }
+
+    nextBtn.addEventListener('click', () => {
+      nextSlide();
+      resetInterval();
+    });
+    prevBtn.addEventListener('click', () => {
+      prevSlideFn();
+      resetInterval();
+    });
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        const index = parseInt(dot.getAttribute('data-slide'), 10);
+        showSlide(index);
+        resetInterval();
+      });
+    });
+
+    function startInterval() {
+      slideInterval = setInterval(nextSlide, 6000);
+    }
+
+    function resetInterval() {
+      clearInterval(slideInterval);
+      startInterval();
+    }
+
+    showSlide(0);
+    startInterval();
+
+    // Letter modal
+    const modal = document.getElementById('letterModal');
+    const openLetter = document.getElementById('openLetter');
+    const closeLetter = document.getElementById('closeLetter');
+
+    openLetter.addEventListener('click', () => {
+      modal.classList.add('active');
+    });
+
+    closeLetter.addEventListener('click', () => {
+      modal.classList.remove('active');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>
